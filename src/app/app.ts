@@ -1,12 +1,22 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Header } from "./layout/header/header";
+
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.scss'
+  imports: [RouterOutlet, Header],
+  template: `
+  <app-header class="z-10 relative"/>
+  <div class="h-[calc(100vh-64px)] overflow-y-auto">
+  <router-outlet />
+  </div>
+  `,
+  styles: ''
 })
 export class App {
   protected readonly title = signal('ecommerce');
+  //ng add @ngrx/signals
+  //npm install immer
+  //https://ngxpert.github.io/hot-toast/ -> ng add @ngxpert/hot-toast
 }
